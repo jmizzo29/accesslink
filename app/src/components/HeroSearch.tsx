@@ -45,7 +45,7 @@ export function HeroSearch({
             id="hero-city"
             type="search"
             autoComplete="address-level2"
-            placeholder="Where are you going? New York, Miami…"
+            placeholder="City or airport"
             value={city}
             onChange={(event) => onCityChange(event.target.value)}
             className="w-full rounded-2xl border-0 bg-[var(--cream)] py-3.5 pl-11 pr-4 text-[17px] text-[var(--ink)] placeholder:text-[var(--muted)] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--teal)]"
@@ -62,7 +62,7 @@ export function HeroSearch({
 
       <fieldset className="mt-3">
         <legend className="sr-only">Place type</legend>
-        <div className="flex gap-2 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="flex flex-wrap gap-2">
           {LISTING_CATEGORIES.map((c) => {
             const selected = category === c.value;
             return (
