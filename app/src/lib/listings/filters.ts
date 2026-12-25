@@ -49,17 +49,18 @@ export const ACCESSIBILITY_FILTERS: {
 ];
 
 export const LISTING_CATEGORIES = [
-  { value: '', label: 'All types' },
+  { value: '', label: 'All' },
   { value: 'hotel', label: 'Hotels' },
-  { value: 'airbnb', label: 'Airbnb / stays' },
-  { value: 'wav', label: 'Wheelchair vans (WAV)' },
+  { value: 'airbnb', label: 'Stays' },
   { value: 'airport', label: 'Airports' },
+  { value: 'wav', label: 'Wheelchair vans' },
 ] as const;
 
 export const CONTRIBUTE_CATEGORIES = [
   { value: 'hotel', label: 'Hotel' },
-  { value: 'airbnb', label: 'Airbnb / stay' },
-  { value: 'wav', label: 'Wheelchair van (WAV)' },
+  { value: 'airbnb', label: 'Airbnb stay' },
+  { value: 'airport', label: 'Airport' },
+  { value: 'wav', label: 'Wheelchair van' },
 ] as const;
 
 /** Features shown on result cards (subset for scannability) */
@@ -76,6 +77,7 @@ export function categoryLabel(category: string): string {
   if (category === 'airbnb') return 'Stay';
   if (category === 'airport') return 'Airport';
   if (category === 'hotel') return 'Hotel';
+  if (category === 'wav') return 'Wheelchair van';
   return category.charAt(0).toUpperCase() + category.slice(1);
 }
 

@@ -3,10 +3,10 @@
 **State:** DESIGN_FAILED
 **Activation:** User-facing UI without customer design spec — Design Setting ON (world-class default)
 **Scope source:** design-scope.json
-**Product name:** AccessLink
+**Product name:** Access4All
 **Domain keywords:** accessible travel, wheelchair accessible, hotels, Airbnb, accessibility, verified listings, community data
 
-**Title detected:** AccessLink - Accessible Travel Made Easy
+**Title detected:** Access4All - Accessible Travel Made Easy
 **H1 detected:** Cost tracking dashboard
 
 - HTML entries: 2

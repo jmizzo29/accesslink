@@ -1,4 +1,4 @@
--- AccessLink Supabase Setup
+-- Access4All database setup
 -- Run these SQL commands in the Supabase Query Editor
 
 -- Create properties table
@@ -45,7 +45,7 @@ VALUES
   ('Mountain Retreat Cabin', 'Denver, CO', 'Two steps to entry but accessible within. Wide doors, accessible bathroom.', FALSE, FALSE, TRUE, FALSE, NOW() - INTERVAL '2 days'),
   ('Accessible Airport Hotel', 'Los Angeles, CA', 'WAV parking, elevator access, roll-in shower. Perfect for connecting flights.', TRUE, TRUE, TRUE, TRUE, NOW() - INTERVAL '3 days');
 
--- Create verified_records table (for tracking Monad submissions)
+-- Create verified_records table
 CREATE TABLE IF NOT EXISTS verified_records (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   property_id UUID NOT NULL REFERENCES properties(id),

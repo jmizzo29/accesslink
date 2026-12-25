@@ -2,46 +2,44 @@ import type { ListingCoordinates } from '../../lib/listings/types';
 
 type PropertyMapProps = {
   name: string;
-  address: string;
-  coordinates: ListingCoordinates;
+  address?: string;
+  coordinates?: ListingCoordinates;
 };
 
-function hasValidCoords(coords: ListingCoordinates): boolean {
-  return coords.lat !== 0 && coords.lng !== 0 && Number.isFinite(coords.lat) && Number.isFinite(coords.lng);
+function hasValidCoords(coords?: ListingCoordinates): coords is ListingCoordinates {
+  return Boolean(
+    coords &&
+      coords.lat !== 0 &&
+      coords.lng !== 0 &&
+      Number.isFinite(coords.lat) &&
+      Number.isFinite(coords.lng),
+  );
 }
 
 export function PropertyMap({ name, address, coordinates }: PropertyMapProps) {
   const query = encodeURIComponent(address || name);
   const googleUrl = hasValidCoords(coordinates)
+    ? `https://www.google.com/maps/dir/?api=1&destination=${coordinates.lat},${coordinates.lng}`
+    : `https://www.google.com/maps/dir/?api=1&destination=${query}`;
+  const mapsSearch = hasValidCoords(coordinates)
     ? `https://www.google.com/maps/search/?api=1&query=${coordinates.lat},${coordinates.lng}`
     : `https://www.google.com/maps/search/?api=1&query=${query}`;
-  const mapboxUrl = `https://api.mapbox.com/search/v1/forward/${query}.html`;
 
   if (!hasValidCoords(coordinates)) {
     return (
-      <section aria-labelledby="map-heading" className="rounded-2xl border border-[#d2d2d7] bg-white p-8">
-        <h2 id="map-heading" className="text-[21px] font-semibold text-[#1d1d1f]">
-          Location
+      <section aria-labelledby="map-heading" className="rounded-3xl border border-[var(--sand)] bg-[var(--paper)] p-6 sm:p-8">
+        <h2 id="map-heading" className="font-display text-[24px] font-semibold tracking-tight">
+          Address & directions
         </h2>
-        <p className="mt-3 text-[15px] text-[#6e6e73]">{address}</p>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <a
-            href={googleUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center rounded-full border border-[#d2d2d7] px-5 text-[14px] font-medium text-[#1d1d1f] transition-colors hover:border-[#86868b]"
-          >
-            Open in Google Maps
-          </a>
-          <a
-            href={mapboxUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center rounded-full border border-[#d2d2d7] px-5 text-[14px] font-medium text-[#1d1d1f] transition-colors hover:border-[#86868b]"
-          >
-            Open in Mapbox
-          </a>
-        </div>
+        <p className="mt-3 text-[16px] text-[var(--muted)]">{address || name}</p>
+        <a
+          href={googleUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-6 inline-flex min-h-[48px] items-center rounded-full bg-[var(--teal)] px-6 text-[15px] font-semibold text-white hover:bg-[var(--teal-deep)]"
+        >
+          Get directions
+        </a>
       </section>
     );
   }
@@ -53,16 +51,16 @@ export function PropertyMap({ name, address, coordinates }: PropertyMapProps) {
 
   return (
     <section aria-labelledby="map-heading">
-      <h2 id="map-heading" className="text-[21px] font-semibold text-[#1d1d1f]">
-        Map
+      <h2 id="map-heading" className="font-display text-[24px] font-semibold tracking-tight">
+        Address & directions
       </h2>
-      <p className="mt-2 text-[15px] text-[#6e6e73]">{address}</p>
+      <p className="mt-2 text-[16px] text-[var(--muted)]">{address || name}</p>
 
-      <div className="mt-6 overflow-hidden rounded-2xl border border-[#d2d2d7]">
+      <div className="mt-6 overflow-hidden rounded-3xl border border-[var(--sand)]">
         <iframe
           title={`Map of ${name}`}
           src={embedUrl}
-          className="h-[320px] w-full border-0 sm:h-[400px]"
+          className="h-[280px] w-full border-0 sm:h-[380px]"
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
         />
@@ -73,22 +71,19 @@ export function PropertyMap({ name, address, coordinates }: PropertyMapProps) {
           href={googleUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-[44px] items-center rounded-full border border-[#d2d2d7] px-5 text-[14px] font-medium text-[#1d1d1f] transition-colors hover:border-[#86868b]"
+          className="inline-flex min-h-[48px] items-center rounded-full bg-[var(--teal)] px-6 text-[15px] font-semibold text-white hover:bg-[var(--teal-deep)]"
         >
-          Google Maps
+          Get directions
         </a>
         <a
-          href={mapboxUrl}
+          href={mapsSearch}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-[44px] items-center rounded-full border border-[#d2d2d7] px-5 text-[14px] font-medium text-[#1d1d1f] transition-colors hover:border-[#86868b]"
+          className="inline-flex min-h-[48px] items-center rounded-full border border-[var(--sand)] bg-[var(--paper)] px-6 text-[15px] font-semibold text-[var(--ink)]"
         >
-          Mapbox
+          Open in Maps
         </a>
       </div>
-      <p className="mt-3 text-[12px] text-[#86868b]">
-        Map preview uses OpenStreetMap. Production can swap to Mapbox GL or Google Maps with your API key.
-      </p>
     </section>
   );
 }

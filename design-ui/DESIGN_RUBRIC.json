@@ -70,7 +70,7 @@
       "description": "Title/copy/domain align with product; no template vertical bleed.",
       "score": 5,
       "max": 5,
-      "evidence": "Product name \"AccessLink\" in UI; Domain keywords in copy; No template bleed / dev copy",
+      "evidence": "Product name \"Access4All\" in UI; Domain keywords in copy; No template bleed / dev copy",
       "evidenceArtifact": "app/index.html"
     }
   ],
