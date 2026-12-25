@@ -1,5 +1,5 @@
 /**
- * Access4All / ForgeOS LLM cost sample data — drives /api/costs when no live tracker is wired.
+ * Access4All cost sample data — drives /api/costs when no live tracker is wired.
  */
 
 const AGENTS = [

@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { CheckCircle2, Search } from 'lucide-react';
 import { toast } from 'sonner';
 import { PageShell } from '../components/PageShell';
@@ -9,9 +9,18 @@ import { publishCommunityContribution } from '../lib/listings/communityCatalog';
 
 export function ContributePage() {
   const navigate = useNavigate();
-  const [category, setCategory] = useState<ListingCategory>('hotel');
-  const [name, setName] = useState('');
-  const [location, setLocation] = useState('');
+  const [searchParams] = useSearchParams();
+  const presetCategory = searchParams.get('category');
+  const [category, setCategory] = useState<ListingCategory>(
+    presetCategory === 'hotel' ||
+      presetCategory === 'airbnb' ||
+      presetCategory === 'airport' ||
+      presetCategory === 'wav'
+      ? presetCategory
+      : 'hotel',
+  );
+  const [name, setName] = useState(searchParams.get('place') || '');
+  const [location, setLocation] = useState(searchParams.get('location') || '');
   const [address, setAddress] = useState('');
   const [summary, setSummary] = useState('');
   const [contributorName, setContributorName] = useState('');
@@ -79,8 +88,8 @@ export function ContributePage() {
         <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-[var(--teal)]">
           Share what you found
         </p>
-        <h1 className="mt-3 font-display text-[40px] font-semibold tracking-tight sm:text-[48px]">
-          Write a stay report
+        <h1 className="mt-3 font-display text-[36px] font-semibold tracking-tight sm:text-[48px]">
+          Add a place you trust
         </h1>
         <p className="mt-4 max-w-xl text-[19px] leading-relaxed text-[var(--muted)]">
           If a listing said “accessible” and it was wrong — or surprisingly right — tell the next

@@ -1,29 +1,45 @@
 import { FormEvent, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { MapPin, Search } from 'lucide-react';
+import { CheckCircle2, HeartHandshake, MapPin } from 'lucide-react';
 import { AppNav } from '../components/AppNav';
+import { HeroSearch } from '../components/HeroSearch';
 import { SiteFooter } from '../components/SiteFooter';
 import { ListingCard } from '../components/search/ListingCard';
 import { HERO_PHOTO } from '../lib/listings/photos';
 import { getSeedListings, getSeedStats } from '../lib/listings/seed';
 import { getBundledCommunityListings } from '../lib/listings/communityCatalog';
 import { PRODUCT_NAME, PRODUCT_TAGLINE } from '../lib/constants';
+import type { AccessibilityFilterKey, ListingCategory } from '../lib/listings/types';
 
-const FEATURED_IDS = ['prop-001', 'prop-004', 'prop-010'];
-const CONFIRMED_IDS = ['prop-002', 'community-hotel-chi', 'prop-013'];
+const FEATURED_IDS = ['prop-001', 'prop-004', 'prop-010', 'prop-002', 'prop-013', 'prop-016'];
 
 export function LandingPage() {
   const navigate = useNavigate();
   const [city, setCity] = useState('');
+  const [category, setCategory] = useState<ListingCategory | ''>('');
+  const [features, setFeatures] = useState<Partial<Record<AccessibilityFilterKey, boolean>>>({});
   const catalog = [...getSeedListings(), ...getBundledCommunityListings()];
-  const featured = catalog.filter((listing) => FEATURED_IDS.includes(listing.id));
-  const confirmed = catalog.filter((listing) => CONFIRMED_IDS.includes(listing.id));
+  const featured = FEATURED_IDS.map((id) => catalog.find((listing) => listing.id === id)).filter(Boolean);
   const stats = getSeedStats();
+
+  function toggleFeature(key: AccessibilityFilterKey) {
+    setFeatures((prev) => {
+      const next = { ...prev };
+      if (next[key]) delete next[key];
+      else next[key] = true;
+      return next;
+    });
+  }
 
   function handleHeroSearch(event: FormEvent) {
     event.preventDefault();
-    const location = city.trim() || 'New York, NY';
-    navigate(`/search?location=${encodeURIComponent(location)}`);
+    const params = new URLSearchParams();
+    params.set('location', city.trim() || 'New York, NY');
+    if (category) params.set('category', category);
+    Object.entries(features).forEach(([key, on]) => {
+      if (on) params.set(key, '1');
+    });
+    navigate(`/search?${params.toString()}`);
   }
 
   return (
@@ -32,7 +48,7 @@ export function LandingPage() {
         Skip to main content
       </a>
 
-      <section className="relative min-h-[min(88vh,860px)] w-full overflow-hidden" aria-labelledby="hero-heading">
+      <section className="relative min-h-[min(92vh,920px)] w-full overflow-hidden" aria-labelledby="hero-heading">
         <img
           src={HERO_PHOTO}
           alt="Hotel entrance with a wheelchair ramp at the doors"
@@ -40,84 +56,97 @@ export function LandingPage() {
           width={1600}
           height={900}
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/20" aria-hidden />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/25" aria-hidden />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/82 via-black/55 to-black/30" aria-hidden />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/35" aria-hidden />
         <AppNav variant="hero" />
 
-        <div className="relative z-10 mx-auto flex min-h-[min(88vh,860px)] w-full max-w-[1180px] flex-col justify-end px-4 pb-16 pt-28 sm:px-8 sm:pb-24">
+        <div className="relative z-10 mx-auto flex min-h-[min(92vh,920px)] w-full max-w-[1180px] flex-col justify-end px-4 pb-12 pt-24 sm:px-8 sm:pb-20">
           <div className="max-w-2xl">
-            <p className="text-[13px] font-semibold uppercase tracking-[0.16em] text-white/80">
-              Verified accessible places, by the community
+            <p className="text-[13px] font-semibold uppercase tracking-[0.16em] text-white">
+              Community-verified accessible travel
             </p>
             <h1
               id="hero-heading"
-              className="font-display mt-4 text-[clamp(2.8rem,8vw,5.2rem)] font-semibold leading-[0.98] tracking-tight text-white"
+              className="font-display mt-3 text-[clamp(2.4rem,8vw,4.8rem)] font-semibold leading-[0.98] tracking-tight text-white"
             >
               {PRODUCT_NAME}
             </h1>
-            <p className="mt-6 max-w-xl text-[clamp(1.25rem,2.6vw,1.7rem)] font-semibold leading-snug text-white">
+            <p className="mt-5 max-w-xl text-[clamp(1.2rem,2.4vw,1.65rem)] font-semibold leading-snug text-white">
               {PRODUCT_TAGLINE}
             </p>
-            <p className="mt-4 max-w-lg text-[18px] leading-relaxed text-white">
-              Hotels, stays, airports, and wheelchair vans — filtered by the features that actually
-              matter, ranked in plain English.
+            <p className="mt-3 max-w-lg text-[17px] leading-relaxed text-white sm:text-[18px]">
+              Hotels, Airbnb stays, airports, and wheelchair vans — filtered by the features
+              travelers actually used, not a marketing “accessible” tag.
             </p>
-            <form
+            <HeroSearch
+              city={city}
+              onCityChange={setCity}
+              category={category}
+              onCategoryChange={setCategory}
+              features={features}
+              onToggleFeature={toggleFeature}
               onSubmit={handleHeroSearch}
-              className="mt-8 rounded-3xl bg-white/95 p-3 shadow-2xl backdrop-blur sm:flex sm:items-center sm:gap-3 sm:p-3"
-              aria-label="Search accessible places"
-            >
-              <label className="sr-only" htmlFor="hero-city">
-                City
-              </label>
-              <div className="relative flex-1">
-                <MapPin
-                  className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted)]"
-                  aria-hidden
-                />
-                <input
-                  id="hero-city"
-                  type="search"
-                  autoComplete="address-level2"
-                  placeholder="Where are you going? e.g. New York, Miami"
-                  value={city}
-                  onChange={(event) => setCity(event.target.value)}
-                  className="w-full rounded-2xl border-0 bg-transparent py-3.5 pl-11 pr-4 text-[17px] text-[var(--ink)] placeholder:text-[var(--muted)] focus:outline-none focus:ring-2 focus:ring-[var(--teal)]/30"
-                />
-              </div>
-              <button
-                type="submit"
-                className="mt-2 inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-[var(--teal)] px-7 text-[17px] font-semibold text-white hover:bg-[var(--teal-deep)] sm:mt-0 sm:w-auto"
-              >
-                <Search className="h-4 w-4" aria-hidden />
-                Search
-              </button>
-            </form>
-            <p className="mt-4 text-[14px] text-white">
-              {stats.total} places · {stats.cities} cities · 8 accessibility filters
+            />
+            <p className="mt-4 text-[14px] font-medium text-white">
+              {stats.total} places · {stats.cities} cities · no account required
             </p>
-            <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <Link
-                to="/contribute"
-                className="inline-flex min-h-[48px] items-center justify-center rounded-full border-2 border-white px-7 text-[16px] font-semibold text-white hover:bg-white/10"
-              >
-                Share a place you trust
-              </Link>
-            </div>
           </div>
         </div>
       </section>
 
       <main id="main-content" className="w-full">
-        <section className="mx-auto max-w-[1180px] px-4 py-16 sm:px-8 sm:py-20" aria-labelledby="featured-heading">
+        <section
+          className="border-b border-[var(--sand)] bg-[var(--paper)]"
+          aria-labelledby="how-heading"
+        >
+          <div className="mx-auto max-w-[1180px] px-4 py-12 sm:px-8 sm:py-16">
+            <h2 id="how-heading" className="font-display text-[28px] font-semibold tracking-tight sm:text-[34px]">
+              Built for dignity and real trips
+            </h2>
+            <p className="mt-3 max-w-2xl text-[17px] leading-relaxed text-[var(--muted)]">
+              Access4All is a community catalog. People check the features that matter on site, then
+              the next traveler can search those same details — labeled honestly.
+            </p>
+            <ol className="mt-8 grid list-none gap-4 p-0 sm:grid-cols-3">
+              {[
+                {
+                  icon: MapPin,
+                  title: 'Search the features that matter',
+                  body: 'Roll-in showers, step-free entry, wide doorways, vans — not a generic accessible badge.',
+                },
+                {
+                  icon: CheckCircle2,
+                  title: 'Travelers confirm what they found',
+                  body: 'Reports stay Community until features are verified. Verified listings name who checked and when.',
+                },
+                {
+                  icon: HeartHandshake,
+                  title: 'Share what you trust',
+                  body: 'Add a hotel, stay, airport, or wheelchair van so someone else is not guessing at the curb.',
+                },
+              ].map((step) => (
+                <li
+                  key={step.title}
+                  className="rounded-3xl border border-[var(--sand)] bg-[var(--cream)] p-5 sm:p-6"
+                >
+                  <step.icon className="h-6 w-6 text-[var(--teal)]" aria-hidden />
+                  <h3 className="mt-4 font-display text-[20px] font-semibold tracking-tight">{step.title}</h3>
+                  <p className="mt-2 text-[15px] leading-relaxed text-[var(--muted)]">{step.body}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-[1180px] px-4 py-14 sm:px-8 sm:py-20" aria-labelledby="featured-heading">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <h2 id="featured-heading" className="font-display text-[32px] font-semibold tracking-tight sm:text-[40px]">
-                Places travelers actually used
+                Featured verified places
               </h2>
               <p className="mt-3 max-w-xl text-[18px] text-[var(--muted)]">
-                Start with Harborview in New York, a Miami resort, or a WAV that shows up when the
-                hotel van does not.
+                Real stays, airports, and wheelchair vans — with who verified them and which
+                features they confirmed.
               </p>
             </div>
             <Link
@@ -127,36 +156,15 @@ export function LandingPage() {
               Browse the catalog
             </Link>
           </div>
-          <ul className="mt-10 grid list-none gap-6 p-0 lg:grid-cols-3">
-            {featured.map((listing) => (
-              <li key={listing.id}>
-                <ListingCard listing={listing} variant="cover" />
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section
-          id="how-it-works"
-          className="border-t border-[var(--sand)] bg-[var(--paper)]"
-          aria-labelledby="confirmed-heading"
-        >
-          <div className="mx-auto max-w-[1180px] px-4 py-16 sm:px-8 sm:py-24">
-            <h2 id="confirmed-heading" className="font-display text-[32px] font-semibold tracking-tight sm:text-[40px]">
-              Recently confirmed
-            </h2>
-            <p className="mt-4 max-w-2xl text-[18px] leading-relaxed text-[var(--muted)]">
-              Place, city, the features someone checked, who confirmed them, and when — not icon
-              slogans.
-            </p>
-            <ul className="mt-12 grid list-none gap-6 p-0 lg:grid-cols-3">
-              {confirmed.map((listing) => (
+          <ul className="mt-10 grid list-none gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3">
+            {featured.map((listing) =>
+              listing ? (
                 <li key={listing.id}>
                   <ListingCard listing={listing} variant="cover" />
                 </li>
-              ))}
-            </ul>
-          </div>
+              ) : null,
+            )}
+          </ul>
         </section>
       </main>
 

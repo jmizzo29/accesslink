@@ -16,6 +16,7 @@ const CATEGORY_INCLUDE: Record<ListingCategory, string> = {
   hotel: 'hotel,accommodation,lodging,motel,hostel',
   airbnb: 'accommodation,vacation_rental,apartment',
   airport: 'airport,transport',
+  wav: 'taxi,transport,wheelchair',
 };
 
 export async function searchPlacesNearLocation(

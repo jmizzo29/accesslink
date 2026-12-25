@@ -21,7 +21,7 @@ export function ProvenanceBadge({ listing }: ProvenanceBadgeProps) {
   return (
     <span
       className={[
-        'rounded-full px-2.5 py-0.5 text-[11px] font-semibold',
+        'rounded-full px-2.5 py-0.5 text-[12px] font-semibold',
         isOpenData
           ? 'bg-sky-50 text-sky-900'
           : isVerified

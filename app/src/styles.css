@@ -4,17 +4,17 @@
   --ink: #1c1915;
   --muted: #3a352e;
   --faint: #4f493f;
-  --teal: #1f4d48;
-  --teal-deep: #163833;
-  --teal-soft: #dce8e4;
+  --teal: #0f5c68;
+  --teal-deep: #0a454e;
+  --teal-soft: #dceef1;
   --clay: #c45c26;
   --clay-deep: #9a4418;
   --cream: #f6f0e6;
   --paper: #fffaf3;
   --sand: #e4d8c6;
-  --gold: #9a6b12;
-  --focus: #1f4d48;
-  --ok: #2a6b4a;
+  --gold: #8a5a0a;
+  --focus: #0f5c68;
+  --ok: #1f6b45;
   --a4a-ink: var(--ink);
   --a4a-muted: var(--muted);
   --a4a-teal: var(--teal);
@@ -32,6 +32,7 @@
 html {
   color-scheme: light;
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 html,

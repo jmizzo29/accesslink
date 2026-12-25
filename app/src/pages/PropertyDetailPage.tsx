@@ -101,7 +101,7 @@ export function PropertyDetailPage() {
         <header className="mt-8 grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-start">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[var(--faint)]">
+              <p className="rounded-full bg-[var(--cream)] px-2.5 py-0.5 text-[12px] font-semibold uppercase tracking-[0.06em] text-[var(--teal)]">
                 {categoryLabel(listing.category)}
               </p>
               <ProvenanceBadge listing={listing} />
@@ -144,17 +144,17 @@ export function PropertyDetailPage() {
               before you book.
             </p>
             <Link
-              to="/contribute"
-              className="mt-6 inline-flex min-h-[48px] w-full items-center justify-center rounded-full bg-[var(--teal)] px-5 text-[15px] font-semibold text-white hover:bg-[var(--teal-deep)]"
+              to={`/contribute?place=${encodeURIComponent(listing.name)}&location=${encodeURIComponent(listing.location)}&category=${listing.category}`}
+              className="mt-6 inline-flex min-h-[52px] w-full items-center justify-center rounded-full bg-[var(--teal)] px-5 text-[16px] font-semibold text-white hover:bg-[var(--teal-deep)]"
             >
-              Add what you found here
+              Add or update verification
             </Link>
           </aside>
         </header>
 
         <div className="mt-14 space-y-16">
           <section>
-            <h2 className="font-display text-[28px] font-semibold tracking-tight">The stay</h2>
+            <h2 className="font-display text-[28px] font-semibold tracking-tight">Traveler notes</h2>
             <p className="mt-4 max-w-3xl text-[18px] leading-relaxed text-[var(--muted)]">
               {listing.description || listing.summary}
             </p>

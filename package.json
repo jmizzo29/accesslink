@@ -1,7 +1,7 @@
 {
   "name": "accesslink",
   "version": "1.0.0",
-  "description": "Find truly accessible travel options for wheelchair users",
+  "description": "Community-verified accessible travel — hotels, stays, airports, and wheelchair vans",
   "type": "module",
   "scripts": {
     "dev": "cd app && npm run dev",

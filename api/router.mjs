@@ -1,5 +1,5 @@
 /**
- * Unified API Router for AccessLink
+ * Unified API Router for Access4All
  * Handles all backend endpoints: /api/costs, /api/search, /api/verify
  * 
  * This is a single serverless Node.js function that routes requests
@@ -202,7 +202,7 @@ function generateCostCSV() {
  */
 function generateCostReport() {
   const lines = [
-    'AccessLink LLM Cost Report',
+    'Access4All LLM Cost Report',
     `Generated: ${new Date().toISOString()}`,
     '',
     'SUMMARY',
@@ -293,7 +293,7 @@ async function handleSearch(req) {
         enriched = { ...enriched, results };
       }
     } catch (error) {
-      console.warn('[AccessLink] Enrichment skipped:', error?.message || error);
+      console.warn('[Access4All] Enrichment skipped:', error?.message || error);
     }
 
     const finalResults = enriched.results?.length ? enriched.results : results;
@@ -310,7 +310,7 @@ async function handleSearch(req) {
       }),
     };
   } catch (error) {
-    console.error('[AccessLink] Search handler error:', error);
+    console.error('[Access4All] Search handler error:', error);
     try {
       const fallback = filterSeedListings({}).map(normalizeListing);
       return {
@@ -381,7 +381,7 @@ async function handleVerify(req) {
       }),
     };
   } catch (error) {
-    console.error('[AccessLink] Verify handler error:', error);
+    console.error('[Access4All] Verify handler error:', error);
     return {
       status: 500,
       headers: { 'Content-Type': 'application/json' },
@@ -791,7 +791,7 @@ export default async function handler(req, res) {
     // Send response body
     res.end(response.body || '');
   } catch (error) {
-    console.error('[AccessLink] Router error:', error);
+    console.error('[Access4All] Router error:', error);
     res.status(500).json({
       error: 'Internal server error',
       message: error.message,

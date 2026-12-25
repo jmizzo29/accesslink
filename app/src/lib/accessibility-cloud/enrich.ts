@@ -93,7 +93,7 @@ export async function enrichSearchWithAccessibilityCloud(
     return { results: listings, cloudEnriched: false, cloudPlacesAdded: 0 };
   }
 
-  let center = listings.find((l) => l.coordinates.lat && l.coordinates.lng)?.coordinates;
+  let center = listings.find((l) => l.coordinates?.lat && l.coordinates?.lng)?.coordinates;
 
   if (!center && query.location.trim()) {
     const geo = await geocodeLocation(query.location);

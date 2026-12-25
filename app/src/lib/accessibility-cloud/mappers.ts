@@ -142,10 +142,10 @@ export function namesLikelyMatch(a: string, b: string): boolean {
 }
 
 export function distanceMeters(
-  a: { lat: number; lng: number },
-  b: { lat: number; lng: number },
+  a?: { lat: number; lng: number },
+  b?: { lat: number; lng: number },
 ): number {
-  if (!a.lat || !a.lng || !b.lat || !b.lng) return Number.POSITIVE_INFINITY;
+  if (!a?.lat || !a?.lng || !b?.lat || !b?.lng) return Number.POSITIVE_INFINITY;
   const toRad = (d: number) => (d * Math.PI) / 180;
   const R = 6371000;
   const dLat = toRad(b.lat - a.lat);

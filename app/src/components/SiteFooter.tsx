@@ -6,7 +6,10 @@ export function SiteFooter() {
     <footer className="border-t border-[var(--sand)] bg-[var(--paper)]">
       <div className="mx-auto flex max-w-[1180px] flex-col gap-6 px-4 py-12 sm:px-8 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="font-display text-[22px] font-semibold text-[var(--ink)]">{PRODUCT_NAME}</p>
+          <Link to="/" className="inline-flex min-h-[44px] items-center gap-2 font-display text-[22px] font-semibold text-[var(--ink)]">
+            <img src="/favicon.svg?v=isa" alt="" width={28} height={28} className="h-7 w-7 rounded-[7px]" />
+            {PRODUCT_NAME}
+          </Link>
           <p className="mt-2 max-w-md text-[15px] leading-relaxed text-[var(--muted)]">{PRODUCT_TAGLINE}</p>
         </div>
         <nav aria-label="Footer">

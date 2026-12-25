@@ -1,4 +1,4 @@
-# Design Rubric — AccessLink
+# Design Rubric — Access4All
 
 **Average:** 1.86/5 (min 3.5) — **FAIL**
 
@@ -12,7 +12,7 @@ Reference exemplars: Stripe (trust & clarity), Airbnb (property listings), Apple
 | color-system coherence | 4/5 | Theme declared; Theme CSS linked; Per-outcome identity accent |
 | motion/micro-interaction | 0/5 | No automated signals |
 | consistency | 2/5 | Shared token + system CSS |
-| brand fit | 5/5 | Product name "AccessLink" in UI; Domain keywords in copy; No template bleed / dev copy |
+| brand fit | 5/5 | Product name "Access4All" in UI; Domain keywords in copy; No template bleed / dev copy |
 
 ## Objective floors (run separately for CEILING_MET)
 

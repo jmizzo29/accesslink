@@ -216,10 +216,10 @@ export function SearchPage() {
 
         <form
           onSubmit={handleSearch}
-          className="mt-12 rounded-2xl border border-[var(--sand)] bg-[var(--paper)] p-6 sm:p-8"
+          className="mt-10 rounded-3xl border border-[var(--sand)] bg-[var(--paper)] p-5 sm:p-8"
           aria-label="Search accessible places"
         >
-          <div className="grid gap-6 lg:grid-cols-[1fr_auto_auto] lg:items-end">
+          <div className="grid gap-6">
             <div>
               <label htmlFor="search-location" className="block text-[13px] font-medium text-[var(--muted)]">
                 Location
@@ -241,28 +241,41 @@ export function SearchPage() {
               </div>
             </div>
 
-            <div className="lg:w-44">
-              <label htmlFor="search-category" className="block text-[13px] font-medium text-[var(--muted)]">
+            <div>
+              <p className="block text-[13px] font-medium text-[var(--muted)]" id="search-category-label">
                 Type
-              </label>
-              <select
-                id="search-category"
-                value={category}
-                onChange={(e) => setCategory(e.target.value as ListingCategory | '')}
-                className="mt-2 w-full rounded-xl border border-[var(--sand)] bg-[var(--cream)] px-4 py-3.5 text-[17px] focus:border-[var(--teal)] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--teal)]/20"
+              </p>
+              <div
+                className="mt-2 flex flex-wrap gap-2"
+                role="group"
+                aria-labelledby="search-category-label"
               >
-                {LISTING_CATEGORIES.map((c) => (
-                  <option key={c.value || 'all'} value={c.value}>
-                    {c.label}
-                  </option>
-                ))}
-              </select>
+                {LISTING_CATEGORIES.map((c) => {
+                  const selected = category === c.value;
+                  return (
+                    <button
+                      key={c.value || 'all'}
+                      type="button"
+                      aria-pressed={selected}
+                      onClick={() => setCategory(c.value as ListingCategory | '')}
+                      className={[
+                        'inline-flex min-h-[44px] items-center rounded-full border px-4 text-[14px] font-semibold',
+                        selected
+                          ? 'border-[var(--teal)] bg-[var(--teal)] text-white'
+                          : 'border-[var(--sand)] bg-[var(--cream)] text-[var(--ink)]',
+                      ].join(' ')}
+                    >
+                      {c.label}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
             <button
               type="submit"
               disabled={status === 'loading' && results.length === 0}
-              className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-[var(--teal)] px-8 text-[17px] font-medium text-white hover:bg-[var(--teal-deep)] disabled:opacity-60 lg:min-w-[140px]"
+              className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-[var(--teal)] px-8 text-[17px] font-semibold text-white hover:bg-[var(--teal-deep)] disabled:opacity-60 sm:w-auto"
             >
               <Search className="h-4 w-4" aria-hidden />
               {status === 'loading' && results.length === 0 ? 'Searching…' : 'Search'}

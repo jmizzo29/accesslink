@@ -41,7 +41,7 @@ export function ListingCard({ listing, onViewDetails, ranked = false, variant = 
   const body = (
     <>
       <div className="flex flex-wrap items-center gap-2">
-        <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[var(--faint)]">
+        <p className="rounded-full bg-[var(--cream)] px-2.5 py-0.5 text-[12px] font-semibold uppercase tracking-[0.06em] text-[var(--teal)]">
           {categoryLabel(listing.category)}
         </p>
         <ProvenanceBadge listing={listing} />
